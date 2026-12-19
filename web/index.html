@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="tasks" content="__TASK_IDS__">
+  <title>归序 · 文件整理</title>
+  <link rel="icon" href="/mark.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/app.css">
+  <script src="/app.js" defer></script>
+</head>
+<body>
+  <header class="bar">
+    <div class="wrap nav">
+      <a class="brand" href="/"><img src="/mark.svg" alt="" width="38" height="38">归序</a>
+      <div class="nav-actions">
+        <span id="local" class="local"><i></i>本地运行</span>
+        <span class="divider"></span>
+        <button id="rules" class="quiet"><i data-icon="grid"></i>分类规则</button>
+        <button id="history" class="quiet"><i data-icon="history"></i>任务记录<span hidden id="history-count"></span></button>
+      </div>
+    </div>
+  </header>
+  <main class="wrap">
+    <div class="heading">
+      <h1>文件整理工作台</h1>
+      <ol class="steps" aria-label="整理进度">
+        <li aria-current="step"><span>1</span>新建任务</li>
+        <li><span>2</span>确认计划</li>
+        <li><span>3</span>查看结果</li>
+      </ol>
+    </div>
+    <div class="workspace">
+      <section class="panel setup" aria-labelledby="setup-title">
+        <h2 id="setup-title"><i class="title-icon" data-icon="folderPlus"></i>新建任务</h2>
+        <form id="create" novalidate>
+          <label for="folder">文件夹路径</label>
+          <div class="input-wrap">
+            <i data-icon="folder"></i>
+            <input id="folder" required spellcheck="false" autocomplete="off" placeholder="例如 D:\待整理" aria-describedby="folder-hint">
+          </div>
+          <div class="hint" id="folder-hint" aria-live="polite">从文件资源管理器复制文件夹路径</div>
+          <label for="request">整理要求</label>
+          <textarea id="request" required maxlength="2000" rows="4" placeholder="描述你想怎么整理文件">按文件类型整理到对应的子文件夹。</textarea>
+          <div class="hint" id="request-hint" role="alert" hidden></div>
+          <div class="submit-area">
+            <button class="button primary" type="submit" id="submit"><i data-icon="spark"></i>生成整理计划</button>
+            <div id="submit-error" role="alert" hidden></div>
+            <p class="safe"><i data-icon="shield"></i>确认计划后才会移动文件</p>
+          </div>
+        </form>
+      </section>
+      <section class="panel plan" aria-labelledby="plan-title">
+        <div class="plan-header">
+          <h2 id="plan-title"><i class="title-icon" data-icon="list"></i><span id="phase-title">整理计划</span></h2>
+          <span class="badge" id="status" role="status">待提交</span>
+        </div>
+        <div id="notice" role="alert" hidden></div>
+        <div id="content">
+          <div class="center empty">
+            <img class="illustration" src="/folder.svg" alt="">
+            <h3>暂无整理计划</h3>
+            <p>提交任务后，在这里查看每个文件的去向和原因。</p>
+          </div>
+        </div>
+        <div id="actions" hidden></div>
+        <div class="metrics">
+          <div><span class="metric-icon" data-icon="wallet"></span><div><span>本次费用</span><strong id="cost">—</strong></div></div>
+          <div><span class="metric-icon" data-icon="up"></span><div><span>升级率</span><strong id="up">—</strong></div></div>
+          <div><span class="metric-icon" data-icon="retry"></span><div><span>返工率</span><strong id="retry">—</strong></div></div>
+        </div>
+      </section>
+    </div>
+    <div class="bottomline"><i data-icon="lock"></i>文件内容留在本机，DeepSeek 仅接收整理要求和文件后缀。</div>
+  </main>
+  <dialog id="dialog" aria-labelledby="dialog-title">
+    <div class="dialog-header"><h2 id="dialog-title">任务记录</h2><button class="close" aria-label="关闭" id="close"><i data-icon="x"></i></button></div>
+    <div id="dialog-body"></div>
+  </dialog>
+</body>
+</html>
